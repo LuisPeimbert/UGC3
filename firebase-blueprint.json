@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "Prospecto": {
+      "title": "Prospecto",
+      "description": "Solicitud de información académica enviada desde los formularios públicos de UGC Campus Culiacán.",
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Nombre del interesado"
+        },
+        "apellido": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Apellido del interesado"
+        },
+        "telefono": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 25,
+          "description": "Teléfono o WhatsApp de contacto"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "description": "Correo electrónico del interesado"
+        },
+        "programa": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "description": "Programa académico de interés"
+        },
+        "mensaje": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Mensaje opcional del interesado"
+        },
+        "origen": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sección del sitio desde donde se envió la solicitud"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de recepción asignada por el servidor"
+        }
+      },
+      "required": [
+        "nombre",
+        "apellido",
+        "telefono",
+        "email",
+        "programa",
+        "origen",
+        "createdAt"
+      ]
+    },
+    "Publicacion": {
+      "title": "Publicacion",
+      "description": "Publicación o galería de la sección Vida Estudiantil.",
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180,
+          "description": "Título de la publicación"
+        },
+        "categoria": {
+          "type": "string",
+          "enum": [
+            "Graduaciones",
+            "Charlas UGC",
+            "Clases",
+            "Eventos académicos",
+            "Galería",
+            "Informativo",
+            "Otros"
+          ],
+          "description": "Categoría de la publicación"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "post",
+            "galeria",
+            "video"
+          ],
+          "description": "Tipo de publicación"
+        },
+        "img": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL externa opcional de la imagen"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "URL externa opcional de video MP4 o Cloudinary"
+        },
+        "resumen": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2500,
+          "description": "Resumen o descripción de la publicación"
+        },
+        "fecha": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "description": "Fecha visible de la publicación"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID del administrador autorizado"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha y hora de creación asignada por el servidor"
+        }
+      },
+      "required": [
+        "titulo",
+        "categoria",
+        "tipo",
+        "resumen",
+        "fecha",
+        "authorUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/prospectos/{prospectoId}": {
+      "schema": {
+        "$ref": "#/entities/Prospecto"
+      },
+      "description": "Solicitudes enviadas por visitantes desde los formularios públicos. Escritura pública validada; lectura y gestión exclusivas del administrador autorizado."
+    },
+    "/publicaciones/{publicacionId}": {
+      "schema": {
+        "$ref": "#/entities/Publicacion"
+      },
+      "description": "Publicaciones de Vida Estudiantil. Lectura pública; creación, edición y eliminación exclusivas del administrador autorizado."
+    }
+  }
+}

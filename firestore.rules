@@ -1,0 +1,157 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Denegación global por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Funciones auxiliares ──
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'luispeimbertb2@gmail.com';
+    }
+
+    // ── Validación de Prospectos ──
+    function isValidProspecto(data) {
+      return data.keys().hasAll([
+          'nombre',
+          'apellido',
+          'telefono',
+          'email',
+          'programa',
+          'origen',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'nombre',
+          'apellido',
+          'telefono',
+          'email',
+          'programa',
+          'mensaje',
+          'origen',
+          'createdAt'
+        ])
+        && data.nombre is string
+        && data.nombre.size() >= 1
+        && data.nombre.size() <= 100
+        && data.apellido is string
+        && data.apellido.size() >= 1
+        && data.apellido.size() <= 100
+        && data.telefono is string
+        && data.telefono.size() >= 10
+        && data.telefono.size() <= 25
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && data.programa is string
+        && data.programa.size() >= 2
+        && data.programa.size() <= 150
+        && (!('mensaje' in data) || (data.mensaje is string && data.mensaje.size() <= 1500))
+        && data.origen is string
+        && data.origen.size() >= 2
+        && data.origen.size() <= 80
+        && data.createdAt is timestamp;
+    }
+
+    // ── Validación de Publicaciones (Vida Estudiantil) ──
+    function isValidPublicacion(data) {
+      return data.keys().hasAll([
+          'titulo',
+          'categoria',
+          'tipo',
+          'resumen',
+          'fecha',
+          'authorUid',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'titulo',
+          'categoria',
+          'tipo',
+          'img',
+          'videoUrl',
+          'resumen',
+          'fecha',
+          'authorUid',
+          'createdAt'
+        ])
+        && data.titulo is string
+        && data.titulo.size() >= 2
+        && data.titulo.size() <= 180
+        && data.categoria in ['Graduaciones', 'Charlas UGC', 'Clases', 'Eventos académicos', 'Galería', 'Informativo', 'Otros']
+        && data.tipo in ['post', 'galeria', 'video']
+        && (!('img' in data) || (data.img is string && data.img.size() <= 1000))
+        && (!('videoUrl' in data) || (data.videoUrl is string && data.videoUrl.size() <= 1000))
+        && data.resumen is string
+        && data.resumen.size() >= 2
+        && data.resumen.size() <= 2500
+        && data.fecha is string
+        && data.fecha.size() >= 2
+        && data.fecha.size() <= 40
+        && data.authorUid is string
+        && data.authorUid.size() >= 1
+        && data.authorUid.size() <= 128
+        && data.authorUid == request.auth.uid
+        && data.createdAt is timestamp;
+    }
+
+    // ── Colección: prospectos ──
+    // Visitantes: solo pueden crear registros válidos con fecha de servidor.
+    // Administrador único verificado: lectura, listado, actualización acotada y eliminación.
+    match /prospectos/{prospectoId} {
+      allow get: if isValidId(prospectoId) && isVerifiedAdmin();
+      allow list: if isVerifiedAdmin();
+      allow create: if isValidId(prospectoId)
+        && isValidProspecto(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(prospectoId)
+        && isVerifiedAdmin()
+        && isValidProspecto(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['mensaje', 'programa']);
+      allow delete: if isValidId(prospectoId) && isVerifiedAdmin();
+    }
+
+    // ── Colección: publicaciones ──
+    // Visitantes: lectura pública.
+    // Administrador único verificado: crear, actualizar y eliminar.
+    match /publicaciones/{publicacionId} {
+      allow get: if isValidId(publicacionId);
+      allow list: if true;
+      allow create: if isValidId(publicacionId)
+        && isVerifiedAdmin()
+        && isValidPublicacion(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(publicacionId)
+        && isVerifiedAdmin()
+        && isValidPublicacion(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().authorUid == existing().authorUid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['titulo', 'categoria', 'tipo', 'img', 'videoUrl', 'resumen', 'fecha']);
+      allow delete: if isValidId(publicacionId) && isVerifiedAdmin();
+    }
+  }
+}
