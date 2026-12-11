@@ -116,6 +116,13 @@ const FontLink = () => (
     .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: pointer; }
     .card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(0,0,0,0.10) !important; }
 
+    /* ── Galería horizontal Conócenos ── */
+    .ugc-gallery-track {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .ugc-gallery-track::-webkit-scrollbar { display: none; }
+
     /* ── Niveles Académicos: Liquid Glass cards ── */
     .nivel-card {
       position: relative;
@@ -390,7 +397,7 @@ async function sendLeadEmailNotification(payload) {
   }
 }
 
-const NIVELES_BG_IMG = "/niveles-bg.webp?v=3";
+const NIVELES_BG_IMG = "/niveles-bg.webp?v=4";
 const CLOUDINARY_CLOUD_NAME = (import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "v1mfmsi6").trim();
 const CLOUDINARY_DEFAULT_PRESET = (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "").trim();
 const CLOUDINARY_PRESET_STORAGE_KEY = "ugc_cloudinary_upload_preset";
@@ -483,69 +490,58 @@ async function uploadImageToCloudinary(blob, cloudName, uploadPreset) {
 
 const licenciaturas = [
   {
-    code:"LCIA", nivel:"Licenciatura", rvoe:"20263998", nombre:"Comercio Internacional y Aduanas", icono:"🌐", img:"/programas/lcia.webp",
-    desc:"Especialízate en operaciones de comercio exterior, regulaciones aduaneras y negocios globales.",
+    code:"LCIA", nivel:"Licenciatura", rvoe:"20263998", nombre:"Comercio Internacional y Aduanas", icono:"🌐", img:"/programas/lcia.webp?v=2",
+    desc:"Prepárate en operaciones de comercio exterior, normatividad aduanera y gestión de negocios en entornos globales.",
     duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
     perfilEgreso:[
-      "Dominio de legislación aduanera, clasificación arancelaria y despacho de mercancías de importación y exportación.",
-      "Gestión estratégica de cadenas de suministro globales, logística internacional, fletes y seguros de carga.",
-      "Evaluación de tratados comerciales internacionales, regulaciones y restricciones no arancelarias.",
-      "Negociación comercial internacional y análisis de mercados exteriores para impulsar empresas exportadoras.",
+      "Conocimiento de los fundamentos del comercio exterior, legislación aduanera e intercambio comercial internacional.",
+      "Capacidad para apoyar operaciones de importación, exportación y coordinación logística entre organizaciones.",
+      "Criterio analítico para interpretar tratados comerciales, disposiciones arancelarias y regulaciones vigentes.",
+      "Habilidades de gestión y comunicación orientadas a proyectos comerciales con alcance internacional.",
     ],
   },
   {
     code:"LAE", nivel:"Licenciatura", rvoe:"20263906", nombre:"Administración de Empresas", icono:"📊", img:"/programas/lae.webp",
-    desc:"Desarrolla habilidades de liderazgo, gestión y estrategia para dirigir organizaciones con éxito.",
+    desc:"Desarrolla capacidades de planeación, organización y liderazgo para gestionar recursos y proyectos empresariales.",
     duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
     perfilEgreso:[
-      "Dirección estratégica de áreas administrativas, financieras, operativas y de talento humano.",
-      "Planeación presupuestal, análisis de estados financieros e indicadores clave de rentabilidad.",
-      "Diseño e implementación de estructuras organizacionales ágiles, mejora continua y optimización de procesos.",
-      "Liderazgo ejecutivo, toma de decisiones basada en datos y gestión integral de proyectos empresariales.",
+      "Comprensión integral de las áreas administrativas, financieras, operativas y de talento humano en las organizaciones.",
+      "Capacidad para colaborar en la planeación presupuestal, análisis administrativo y seguimiento de proyectos.",
+      "Criterio para optimizar recursos, organizar procesos internos y contribuir a la mejora organizacional.",
+      "Habilidades de liderazgo, trabajo colaborativo y comunicación efectiva con sentido ético.",
     ],
   },
   {
     code:"LDER", nivel:"Licenciatura", rvoe:"20263907", nombre:"Derecho", icono:"⚖️", img:"/programas/lder.webp",
-    desc:"Fórmate como un profesional del derecho con visión crítica y compromiso social.",
+    desc:"Fórmate como profesional del derecho con criterio jurídico, sentido ético y compromiso social.",
     duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
     perfilEgreso:[
-      "Litigio y argumentación jurídica sólida en juicios orales civiles, mercantiles, penales y laborales.",
-      "Interpretación y aplicación práctica del marco constitucional, juicio de amparo y normatividad vigente.",
-      "Asesoría legal preventiva, redacción de contratos, cumplimiento normativo y derecho corporativo.",
-      "Mediación, negociación y mecanismos alternativos de solución de controversias con ética profesional.",
+      "Conocimiento del marco jurídico vigente, principios constitucionales y fundamentos de las principales áreas del derecho.",
+      "Capacidad de análisis, interpretación normativa y argumentación jurídica oral y escrita con apego a la ley.",
+      "Criterio para brindar orientación legal, revisar documentación jurídica y dar seguimiento a procedimientos legales.",
+      "Actitud ética, sentido de justicia y disposición para el diálogo y la solución pacífica de controversias.",
     ],
   },
   {
     code:"LMER", nivel:"Licenciatura", rvoe:"20263908", nombre:"Mercadotecnia", icono:"📣", img:"/programas/lmer.webp",
-    desc:"Crea estrategias de marketing digital y tradicional, analiza mercados y conecta marcas con sus audiencias.",
+    desc:"Aprende a analizar mercados, fortalecer marcas y diseñar estrategias comerciales en medios tradicionales y digitales.",
     duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
     perfilEgreso:[
-      "Diseño y ejecución de campañas multicanal de marketing digital, pauta pagada, SEO y redes sociales.",
-      "Investigación de mercados, análisis del comportamiento del consumidor y segmentación estratégica.",
-      "Gestión integral de marca (branding), posicionamiento competitivo y lanzamiento de productos o servicios.",
-      "Medición de retorno de inversión (ROI), analítica comercial y estrategias enfocadas en ventas.",
-    ],
-  },
-  {
-    code:"LCC", nivel:"Licenciatura", rvoe:"20263909", nombre:"Ciencias de la Comunicación", icono:"🎙️", img:"/programas/lcc.webp",
-    desc:"Domina la comunicación estratégica, medios digitales, periodismo y producción audiovisual con visión global.",
-    duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
-    perfilEgreso:[
-      "Producción de contenidos periodísticos, radiofónicos, audiovisuales y digitales de alto impacto.",
-      "Diseño de estrategias de comunicación organizacional, relaciones públicas y manejo de crisis.",
-      "Locución, conducción, redacción editorial y narrativa multimedia para medios tradicionales y digitales.",
-      "Gestión de imagen institucional y análisis crítico del entorno informativo y mediático actual.",
+      "Comprensión de los principios de mercadotecnia, comunicación comercial y posicionamiento de productos o servicios.",
+      "Capacidad para analizar necesidades del consumidor, estudiar mercados e identificar oportunidades comerciales.",
+      "Habilidades para planear acciones promocionales, gestión de marca y comunicación en canales tradicionales y digitales.",
+      "Criterio comercial orientado a fortalecer la relación entre organizaciones y clientes de forma responsable.",
     ],
   },
   {
     code:"LCON", nivel:"Licenciatura", nombre:"Contaduría", icono:"🧾", img:"/programas/lcon.webp",
-    desc:"Domina la contabilidad, fiscalidad y finanzas empresariales con alta demanda laboral.",
+    desc:"Fórmate en contabilidad, análisis financiero y cumplimiento fiscal para el entorno administrativo y empresarial.",
     duracion:"9 cuatrimestres", modalidad:"Escolarizada / Mixta",
     perfilEgreso:[
-      "Elaboración, análisis e interpretación de estados financieros bajo Normas de Información Financiera (NIF).",
-      "Cálculo, planeación y cumplimiento fiscal ante obligaciones tributarias federales, estatales y corporativas.",
-      "Auditoría contable, control interno y evaluación de riesgos financieros en organizaciones públicas y privadas.",
-      "Dominio de sistemas contables digitales y nómina electrónica para optimizar costos y rentabilidad.",
+      "Conocimiento de los principios contables y la normatividad vigente para el registro de operaciones financieras.",
+      "Capacidad para apoyar la elaboración de estados financieros e interpretar información contable para la toma de decisiones.",
+      "Criterio para colaborar en el cumplimiento de obligaciones fiscales y procesos básicos de control interno.",
+      "Responsabilidad profesional y manejo ético, ordenado y transparente de la información financiera.",
     ],
   },
 ];
@@ -553,13 +549,13 @@ const licenciaturas = [
 const maestrias = [
   {
     code:"MED", nivel:"Maestría", nombre:"Maestría en Educación y Docencia", icono:"🎓", img:"/programas/med.webp",
-    desc:"Eleva tu práctica docente con fundamentos pedagógicos modernos, investigación educativa y herramientas digitales.",
+    desc:"Fortalece tu labor educativa con fundamentos pedagógicos, prácticas de enseñanza e investigación aplicada.",
     duracion:"4 cuatrimestres", modalidad:"En línea / Mixta",
     perfilEgreso:[
-      "Diseño curricular innovador y metodologías activas de enseñanza-aprendizaje para educación media y superior.",
-      "Integración de tecnologías educativas, plataformas virtuales y recursos digitales interactivos en el aula.",
-      "Evaluación por competencias e investigación aplicada para elevar la calidad de instituciones educativas.",
-      "Liderazgo académico y gestión directiva de proyectos formativos con impacto social y comunitario.",
+      "Comprensión crítica de los fundamentos pedagógicos y los retos actuales del entorno educativo y docente.",
+      "Capacidad para diseñar, aplicar y evaluar estrategias de enseñanza orientadas a fortalecer el aprendizaje.",
+      "Habilidades de investigación aplicada para analizar problemáticas educativas y proponer planes de mejora.",
+      "Criterio académico y compromiso ético para contribuir al desarrollo y calidad de los procesos formativos.",
     ],
   },
 ];
@@ -567,13 +563,13 @@ const maestrias = [
 const doctorados = [
   {
     code:"DPI", nivel:"Doctorado", nombre:"Doctorado en Transformación Disruptiva con IA", icono:"🤖", img:"/programas/dpi.webp",
-    desc:"El primer doctorado de su tipo. Forma líderes que integran inteligencia artificial para transformar sistemas educativos y organizacionales.",
+    desc:"Forma especialistas capaces de comprender, analizar y aplicar metodologías y tecnologías emergentes con inteligencia artificial.",
     duracion:"6 cuatrimestres", modalidad:"En línea / Mixta",
     perfilEgreso:[
-      "Investigación aplicada de frontera sobre adopción de Inteligencia Artificial en educación y organizaciones.",
-      "Diseño de arquitecturas de transformación digital, automatización inteligente y analítica estratégica.",
-      "Liderazgo ético y gobernanza tecnológica frente a los retos regulatorios y humanos de la IA.",
-      "Dirección de proyectos de innovación disruptiva y generación de conocimiento original de alto nivel.",
+      "Capacidad para comprender y analizar teorías, metodologías y tecnologías emergentes en contextos educativos y organizacionales.",
+      "Habilidades de investigación aplicada para diseñar, implementar y evaluar proyectos con integración de inteligencia artificial.",
+      "Visión crítica y estratégica frente a la transformación tecnológica, su impacto humano y los criterios éticos de uso.",
+      "Liderazgo académico y profesional para proponer soluciones fundamentadas en evidencia dentro de su campo de acción.",
     ],
   },
 ];
@@ -684,7 +680,7 @@ const empresas = [
 
 const heroSlides = [
   { img: "/hero1.webp?v=5", tag:"Educación con propósito",       title:"Impulsa tu\ndesarrollo profesional",        sub:"Programas académicos diseñados para el mundo laboral actual.", pos:"center 38%", ctaScrollTo:"informes" },
-  { img: "/hero2.webp?v=5", tag:"Campus Culiacán",               title:"Un campus\npensado para ti",                sub:"Instalaciones modernas y un ambiente que impulsa tu desarrollo.", pos:"center 20%", ctaLabel:"Conoce más", ctaPage:"conocenos" },
+  { img: "/hero2.webp?v=6", tag:"Campus Culiacán",               title:"Un campus\npensado para ti",                sub:"Instalaciones modernas y un ambiente que impulsa tu desarrollo.", pos:"center 68%", ctaLabel:"Conoce más", ctaPage:"conocenos" },
   { img: "/hero3.webp?v=5", tag:"Comunidad UGC",                 title:"Forma parte de\nnuestra comunidad",         sub:"Únete a miles de egresados que ya transformaron su vida profesional.", pos:"center 20%", ctaLabel:"Nuestros alumnos", ctaScrollTo:"perfil" },
   { img: "/hero4.webp?v=5", tag:"Educación accesible",           title:"Calidad universitaria\nal alcance de todos", sub:"Licenciaturas, maestrías y doctorado con colegiaturas accesibles.", ctaLabel:"Becas y convenios", ctaPage:"becas" },
   { img: "/hero5.webp?v=5", tag:"20 años formando líderes",      title:"Tu futuro\nempieza aquí",                   sub:"Estudia sin dejar de trabajar con horarios flexibles diseñados para ti.", pos:"center 38%", ctaScrollTo:"informes" },
@@ -1491,7 +1487,7 @@ function HomePage({ setPage, onSelectNivel }) {
       </section>
 
       {/* ── 3. NIVELES ACADÉMICOS ── */}
-      <section style={{ padding: isMobile ? "38px 16px" : "46px 24px", background:"var(--off-white)", position:"relative", overflow:"hidden" }}>
+      <section style={{ padding: isMobile ? "28px 16px 32px" : "34px 24px 38px", background:"var(--off-white)", position:"relative", overflow:"hidden" }}>
         <div
           data-slot="niveles-bg"
           aria-hidden="true"
@@ -1517,10 +1513,9 @@ function HomePage({ setPage, onSelectNivel }) {
           }}
         />
         <div style={{ maxWidth:1140, margin:"0 auto", position:"relative", zIndex:1 }}>
-          <div style={{ textAlign:"center", marginBottom: isMobile ? 22 : 28 }}>
-            <span className="section-label" style={{ justifyContent:"center", display:"flex", alignItems:"center", marginBottom:8 }}>Formación Universitaria</span>
-            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.7rem,3.2vw,2.45rem)", color:"var(--crimson)", marginTop:4 }}>Niveles Académicos</h2>
-            <div className="gold-line" style={{ margin:"12px auto 0" }} />
+          <div style={{ textAlign:"center", marginBottom: isMobile ? 16 : 22 }}>
+            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.7rem,3.2vw,2.45rem)", color:"var(--crimson)", marginTop:0 }}>Niveles Académicos</h2>
+            <div className="gold-line" style={{ margin:"10px auto 0" }} />
           </div>
 
           <div className="niveles-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap: isMobile ? 14 : 22, alignItems:"stretch" }}>
@@ -1795,6 +1790,22 @@ function HomePage({ setPage, onSelectNivel }) {
 function ConocenosPage() {
   const isMobile = useIsMobile();
   const [showInst2, setShowInst2] = useState(true);
+  const galleryRef = useRef(null);
+
+  const campusGallery = [
+    { src: "/galeria/gal-1.webp", alt: "Estudiantes en sesión académica de licenciatura en UGC Campus Culiacán", pos: "center 45%" },
+    { src: "/galeria/gal-2.webp", alt: "Tótem institucional de la Universidad del Golfo de California Campus Culiacán", pos: "center 46%" },
+    { src: "/galeria/gal-4.webp", alt: "Aula ejecutiva escalonada con iluminación moderna en UGC Culiacán", pos: "center center" },
+    { src: "/galeria/gal-3.webp", alt: "Salón de clases con vista panorámica hacia Desarrollo Urbano Tres Ríos", pos: "center center" },
+    { src: "/galeria/gal-8.webp", alt: "Estudiante en áreas verdes y patio central de UGC Campus Culiacán", pos: "center 74%" },
+    { src: "/galeria/gal-5.webp", alt: "Espacios de estudio cómodos e iluminados en UGC Campus Culiacán", pos: "center center" },
+    { src: "/galeria/gal-6.webp", alt: "Generación graduada de licenciaturas y posgrados UGC Culiacán", pos: "center 28%" },
+    { src: "/galeria/gal-7.webp", alt: "Ceremonia de graduación en auditorio con graduados y directivos UGC", pos: "center 35%" },
+  ];
+
+  const scrollGallery = (dir) => {
+    galleryRef.current?.scrollBy({ left: dir * (isMobile ? 240 : 540), behavior: "smooth" });
+  };
 
   const northwestStates = [
     { id: "MX-BCN", d: "M153.9,135.2L159.4,138.7L160.2,144.3L166.7,145.2L168.9,156.7L155.9,145.4L152.8,140.6L153.9,135.2ZM97.3,179.9L99.2,189L96.8,193.2L92.4,191.3L97.3,179.9ZM111,23L107.5,23.1L103.5,30.7L105.3,33.9L103.8,43.8L111.5,48.8L108.4,73.7L110.3,80L114.2,82.4L117.2,99.2L116,110.8L125.4,126.4L131.6,127.8L151.1,145.4L154.9,160.3L158.1,158L160.7,163.7L165.5,163.1L169.3,175L178.1,178.2L180.7,198.9L178.7,196.2L135.5,196.1L136.9,185.8L134.5,184.5L137.1,176.4L133.1,169.9L129.6,169.2L124.5,160.7L118.3,157.1L117.1,152.5L106.3,142.4L98.2,139.9L80.9,127L80.8,122.2L77.2,119.3L77.3,107.5L68.9,100.1L68.8,88.4L59.3,81.6L58.1,70.5L47,58.3L48.4,54.8L45.2,51.6L48,52.6L49.7,48L40.5,41.2L39.3,33.6L35.1,31L32.2,21.7L114.2,14.5L111,23Z" },
@@ -1817,12 +1828,12 @@ function ConocenosPage() {
         label="Universidad del Golfo de California"
         title="Campus Culiacán"
         subtitle="Formando líderes con visión global, ética y excelencia académica en el corazón de Sinaloa."
-        image="/hero2.webp?v=5"
+        image="/hero2.webp?v=6"
         slotName="banner-conocenos-bg"
       />
 
-      {/* Historia */}
-      <section className="section-pad" style={{ padding:"80px 24px", background:"#fff" }}>
+      {/* Historia, Misión, Visión e Instalaciones */}
+      <section style={{ padding: isMobile ? "34px 18px 36px" : "48px 24px 48px", background:"#fff" }}>
         {(() => {
           const misionVisionItems = [
             {
@@ -1836,45 +1847,42 @@ function ConocenosPage() {
           ];
 
           const misionVisionGrid = (
-            <div className="mision-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20 }}>
+            <div className="mision-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap: isMobile ? 12 : 14, marginTop: isMobile ? 0 : "auto" }}>
               {misionVisionItems.map(item => (
-                <div key={item.tit} style={{ background:"var(--off-white)", padding:"24px 20px", borderTop:"3px solid var(--gold)" }}>
-                  <h4 style={{ fontFamily:"var(--font-display)", fontSize:18, color:"var(--crimson)", marginBottom:10 }}>{item.tit}</h4>
-                  <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.7, margin:0 }}>{item.txt}</p>
+                <div key={item.tit} style={{ background:"var(--off-white)", padding:"18px 18px", borderTop:"3px solid var(--gold)", borderLeft:"1px solid #ECE6DC", borderRight:"1px solid #ECE6DC", borderBottom:"1px solid #ECE6DC" }}>
+                  <h4 style={{ fontFamily:"var(--font-display)", fontSize:17, color:"var(--crimson)", marginBottom:8 }}>{item.tit}</h4>
+                  <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.65, margin:0 }}>{item.txt}</p>
                 </div>
               ))}
             </div>
           );
 
           const instalacionesBlock = (
-            <div style={{ display:"flex", flexDirection:"column", gap:18 }}>
-              <div style={{ position:"relative" }}>
-                <div data-slot="instalaciones-foto-1" style={{ background:"var(--warm-gray)", overflow:"hidden", boxShadow:"0 12px 32px rgba(0,0,0,0.08)" }}>
-                  <img
-                    src="/inst.webp"
-                    alt="Instalaciones UGC Campus Culiacán"
-                    style={{ width:"100%", height: isMobile ? 230 : 245, objectFit:"cover", display:"block" }}
-                  />
-                </div>
-                <div style={{ position:"absolute", bottom:-10, right:-10, width:72, height:72, background:"var(--gold)", zIndex:-1 }} />
+            <div style={{ display:"flex", flexDirection:"column", gap:12, justifyContent:"space-between" }}>
+              <div data-slot="instalaciones-foto-1" style={{ background:"var(--warm-gray)", overflow:"hidden", boxShadow:"0 8px 24px rgba(0,0,0,0.07)", borderTop:"3px solid var(--gold)" }}>
+                <img
+                  src="/inst.webp"
+                  alt="Instalaciones UGC Campus Culiacán"
+                  style={{ width:"100%", height: isMobile ? 200 : 210, objectFit:"cover", display:"block" }}
+                />
               </div>
 
-              <div data-slot="instalaciones-foto-2" style={{ background:"#fff", padding:"18px 20px", borderLeft:"3px solid var(--crimson)", boxShadow:"0 4px 20px rgba(0,0,0,0.05)" }}>
+              <div data-slot="instalaciones-foto-2" style={{ background:"var(--off-white)", padding:"16px 18px", borderLeft:"3px solid var(--crimson)", borderTop:"1px solid #ECE6DC", borderRight:"1px solid #ECE6DC", borderBottom:"1px solid #ECE6DC" }}>
                 <div style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:700, letterSpacing:"0.15em", textTransform:"uppercase", color:"var(--crimson)", marginBottom:4 }}>
                   Entorno Ejecutivo
                 </div>
-                <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.6, margin:0 }}>
+                <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.58, margin:0 }}>
                   Espacios de primer nivel en un centro de negocios con conectividad corporativa y aulas ejecutivas. Un entorno diseñado para conectar tu preparación universitaria con la vida profesional real.
                 </p>
               </div>
 
               {!isMobile && showInst2 && (
-                <div data-slot="instalaciones-foto-3" style={{ background:"var(--warm-gray)", overflow:"hidden", boxShadow:"0 12px 32px rgba(0,0,0,0.08)", borderBottom:"3px solid var(--gold)" }}>
+                <div data-slot="instalaciones-foto-3" style={{ background:"var(--warm-gray)", overflow:"hidden", boxShadow:"0 8px 24px rgba(0,0,0,0.07)", borderBottom:"3px solid var(--gold)" }}>
                   <img
                     src="/inst2.webp"
                     alt="Espacios académicos UGC Campus Culiacán"
                     onError={()=>setShowInst2(false)}
-                    style={{ width:"100%", height:225, objectFit:"cover", display:"block" }}
+                    style={{ width:"100%", height:186, objectFit:"cover", display:"block" }}
                   />
                 </div>
               )}
@@ -1883,15 +1891,15 @@ function ConocenosPage() {
 
           if (isMobile) {
             return (
-              <div style={{ maxWidth:1100, margin:"0 auto" }}>
-                <span className="section-label">Nuestra Historia</span>
-                <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.6rem,2.5vw,2.4rem)", color:"var(--crimson)", margin:"8px 0 20px" }}>Más de 20 años formando profesionales de excelencia</h2>
-                <div className="gold-line" />
-                <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", lineHeight:1.85, marginBottom:24 }}>
+              <div style={{ maxWidth:1120, margin:"0 auto" }}>
+                <span className="section-label" style={{ marginBottom:10 }}>Nuestra Historia</span>
+                <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.55rem,2.5vw,2.3rem)", color:"var(--crimson)", margin:"4px 0 12px", lineHeight:1.18 }}>Más de 20 años formando profesionales de excelencia</h2>
+                <div className="gold-line" style={{ margin:"10px 0 18px" }} />
+                <p style={{ fontFamily:"var(--font-body)", fontSize:14.5, color:"var(--gray)", lineHeight:1.72, marginBottom:16 }}>
                   La Universidad del Golfo de California nace con la misión de brindar educación universitaria de calidad y accesible para personas que buscan superarse sin sacrificar sus responsabilidades personales y laborales.
                 </p>
                 {instalacionesBlock}
-                <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", lineHeight:1.85, marginTop:26, marginBottom:26 }}>
+                <p style={{ fontFamily:"var(--font-body)", fontSize:14.5, color:"var(--gray)", lineHeight:1.72, marginTop:18, marginBottom:18 }}>
                   Desde nuestra fundación, hemos mantenido el compromiso de integrar docentes activos en sus respectivas industrias, garantizando una formación práctica, actualizada y directamente conectada con las demandas del mercado laboral.
                 </p>
                 {misionVisionGrid}
@@ -1900,15 +1908,15 @@ function ConocenosPage() {
           }
 
           return (
-            <div className="historia-grid" style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"1fr 1fr", gap:72, alignItems:"center" }}>
-              <div>
-                <span className="section-label">Nuestra Historia</span>
-                <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.6rem,2.5vw,2.4rem)", color:"var(--crimson)", margin:"8px 0 24px" }}>Más de 20 años formando profesionales de excelencia</h2>
-                <div className="gold-line" />
-                <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", lineHeight:1.85, marginBottom:20 }}>
+            <div className="historia-grid" style={{ maxWidth:1120, margin:"0 auto", display:"grid", gridTemplateColumns:"1.06fr 0.94fr", gap:44, alignItems:"stretch" }}>
+              <div style={{ display:"flex", flexDirection:"column" }}>
+                <span className="section-label" style={{ marginBottom:10 }}>Nuestra Historia</span>
+                <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.65rem,2.4vw,2.25rem)", color:"var(--crimson)", margin:"4px 0 14px", lineHeight:1.16 }}>Más de 20 años formando profesionales de excelencia</h2>
+                <div className="gold-line" style={{ margin:"10px 0 20px" }} />
+                <p style={{ fontFamily:"var(--font-body)", fontSize:14.5, color:"var(--gray)", lineHeight:1.75, marginBottom:14 }}>
                   La Universidad del Golfo de California nace con la misión de brindar educación universitaria de calidad y accesible para personas que buscan superarse sin sacrificar sus responsabilidades personales y laborales.
                 </p>
-                <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", lineHeight:1.85, marginBottom:32 }}>
+                <p style={{ fontFamily:"var(--font-body)", fontSize:14.5, color:"var(--gray)", lineHeight:1.75, marginBottom:24 }}>
                   Desde nuestra fundación, hemos mantenido el compromiso de integrar docentes activos en sus respectivas industrias, garantizando una formación práctica, actualizada y directamente conectada con las demandas del mercado laboral.
                 </p>
                 {misionVisionGrid}
@@ -1919,26 +1927,86 @@ function ConocenosPage() {
         })()}
       </section>
 
+      {/* Franja horizontal de lado a lado sin títulos ni descripciones */}
+      <section aria-label="Galería de instalaciones y comunidad UGC" style={{ position:"relative", width:"100%", overflow:"hidden", background:"#FFFFFF", borderTop:"1px solid #E2DDD4", borderBottom:"1px solid #E2DDD4" }}>
+        {!isMobile && (
+          <>
+            <button
+              type="button"
+              onClick={() => scrollGallery(-1)}
+              aria-label="Deslizar galería hacia la izquierda"
+              style={{ position:"absolute", left:12, top:"50%", transform:"translateY(-50%)", zIndex:3, width:34, height:34, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.34)", background:"rgba(26,22,18,0.52)", backdropFilter:"blur(6px)", color:"#fff", cursor:"pointer", display:"inline-flex", alignItems:"center", justifyContent:"center", fontSize:20, lineHeight:1, paddingBottom:2 }}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollGallery(1)}
+              aria-label="Deslizar galería hacia la derecha"
+              style={{ position:"absolute", right:12, top:"50%", transform:"translateY(-50%)", zIndex:3, width:34, height:34, borderRadius:"50%", border:"1px solid rgba(255,255,255,0.34)", background:"rgba(26,22,18,0.52)", backdropFilter:"blur(6px)", color:"#fff", cursor:"pointer", display:"inline-flex", alignItems:"center", justifyContent:"center", fontSize:20, lineHeight:1, paddingBottom:2 }}
+            >
+              ›
+            </button>
+          </>
+        )}
+
+        <div
+          ref={galleryRef}
+          className="ugc-gallery-track"
+          style={{
+            display:"flex",
+            gap: isMobile ? 2 : 3,
+            overflowX:"auto",
+            scrollSnapType:"x proximity",
+            WebkitOverflowScrolling:"touch",
+            width:"100%",
+          }}
+        >
+          {campusGallery.map((item) => (
+            <div
+              key={item.src}
+              style={{
+                flex:"0 0 auto",
+                width: isMobile ? "66vw" : "clamp(240px, 21vw, 295px)",
+                height: isMobile ? 148 : 186,
+                scrollSnapAlign:"start",
+                overflow:"hidden",
+                background:"#FFFFFF",
+              }}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:item.pos, display:"block", userSelect:"none" }}
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Presencia en el noroeste de México — Mapa geográfico real y limpio */}
-      <section className="section-pad" style={{ padding:"80px 24px", background:"var(--off-white)" }}>
-        <div style={{ maxWidth:1100, margin:"0 auto" }}>
-          <div style={{ textAlign:"center", marginBottom:48 }}>
-            <span className="section-label">Cobertura Regional</span>
-            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.8rem,3vw,2.6rem)", color:"var(--crimson)", marginTop:8 }}>
+      <section style={{ padding: isMobile ? "36px 18px 48px" : "50px 24px 58px", background:"var(--off-white)" }}>
+        <div style={{ maxWidth:1120, margin:"0 auto" }}>
+          <div style={{ textAlign:"center", marginBottom: isMobile ? 24 : 30 }}>
+            <span className="section-label" style={{ marginBottom:8 }}>Cobertura Regional</span>
+            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.7rem,2.8vw,2.4rem)", color:"var(--crimson)", marginTop:4 }}>
               Presencia en el noroeste de México
             </h2>
-            <div className="gold-line" style={{ margin:"20px auto 0" }} />
-            <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", maxWidth:640, margin:"16px auto 0", lineHeight:1.7 }}>
+            <div className="gold-line" style={{ margin:"12px auto 14px" }} />
+            <p style={{ fontFamily:"var(--font-body)", fontSize:14.5, color:"var(--gray)", maxWidth:620, margin:"0 auto", lineHeight:1.65 }}>
               Universidad del Golfo de California consolida su liderazgo académico regional con presencia en Sinaloa y en Baja California Sur.
             </p>
           </div>
 
-          <div style={{ display:"grid", gridTemplateColumns: isMobile ? "1fr" : "1.2fr 1fr", gap:32, alignItems:"stretch" }}>
+          <div style={{ display:"grid", gridTemplateColumns: isMobile ? "1fr" : "1.14fr 1fr", gap: isMobile ? 18 : 24, alignItems:"stretch" }}>
             {/* Mapa geográfico vectorial del noroeste de México */}
-            <div style={{ background:"#fff", padding: isMobile ? "24px 16px" : "34px 30px", border:"1px solid #E6E0D6", borderTop:"3px solid var(--gold)", boxShadow:"0 12px 34px rgba(26,22,18,0.06)", display:"flex", flexDirection:"column" }}>
-              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:18 }}>
+            <div style={{ background:"#fff", padding: isMobile ? "18px 14px" : "24px 24px", border:"1px solid #E6E0D6", borderTop:"3px solid var(--gold)", boxShadow:"0 10px 28px rgba(26,22,18,0.05)", display:"flex", flexDirection:"column" }}>
+              <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>
                 <div>
-                  <h3 style={{ fontFamily:"var(--font-display)", fontSize:21, color:"var(--crimson)", margin:0 }}>Noroeste de México</h3>
+                  <h3 style={{ fontFamily:"var(--font-display)", fontSize:20, color:"var(--crimson)", margin:0 }}>Noroeste de México</h3>
                   <span style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--gray)" }}>Sinaloa y Baja California Sur</span>
                 </div>
                 <span style={{ fontSize:11, fontFamily:"var(--font-body)", fontWeight:600, color:"var(--gold)", letterSpacing:"0.1em", textTransform:"uppercase" }}>
@@ -1947,7 +2015,7 @@ function ConocenosPage() {
               </div>
 
               {/* Contenedor gráfico del mapa */}
-              <div style={{ flex:1, position:"relative", minHeight:320, background:"#EEF4F7", border:"1px solid #DDE6EC", borderRadius:4, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
+              <div style={{ flex:1, position:"relative", minHeight: isMobile ? 260 : 305, background:"#EEF4F7", border:"1px solid #DDE6EC", borderRadius:4, overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"center" }}>
                 <svg viewBox="0 0 540 480" style={{ width:"100%", height:"100%", maxHeight:385 }} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa geográfico del noroeste de México destacando Sinaloa y Baja California Sur">
                   <defs>
                     <radialGradient id="ugcSeaGrad" cx="46%" cy="46%" r="68%">
@@ -2049,7 +2117,7 @@ function ConocenosPage() {
                 </svg>
               </div>
 
-              <div style={{ marginTop:16, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:10 }}>
+              <div style={{ marginTop:12, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:10 }}>
                 <span style={{ fontSize:12, fontFamily:"var(--font-body)", color:"var(--gray)" }}>
                   Sinaloa y Baja California Sur
                 </span>
@@ -2060,11 +2128,11 @@ function ConocenosPage() {
             </div>
 
             {/* Tarjeta informativa Campus Culiacán y referencia peninsular */}
-            <div style={{ display:"flex", flexDirection:"column", gap:18 }}>
-              <div style={{ background:"#fff", border:"1px solid #E6E0D6", boxShadow:"0 12px 34px rgba(26,22,18,0.06)", flex:1, overflow:"hidden", display:"flex", flexDirection:"column" }}>
-                <div style={{ height:4, background:"linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%)" }} />
-                <div style={{ padding: isMobile ? "26px 20px" : "32px 30px", flex:1, display:"flex", flexDirection:"column" }}>
-                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:10, gap:8, flexWrap:"wrap" }}>
+            <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
+              <div style={{ background:"#fff", border:"1px solid #E6E0D6", boxShadow:"0 10px 28px rgba(26,22,18,0.05)", flex:1, overflow:"hidden", display:"flex", flexDirection:"column" }}>
+                <div style={{ height:3, background:"linear-gradient(90deg, var(--crimson) 0%, var(--gold) 100%)" }} />
+                <div style={{ padding: isMobile ? "20px 16px" : "24px 24px", flex:1, display:"flex", flexDirection:"column" }}>
+                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8, gap:8, flexWrap:"wrap" }}>
                     <span style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:700, letterSpacing:"0.15em", textTransform:"uppercase", color:"var(--gold)" }}>
                       Contacto Institucional
                     </span>
@@ -2073,22 +2141,22 @@ function ConocenosPage() {
                     </span>
                   </div>
 
-                  <h3 style={{ fontFamily:"var(--font-display)", fontSize:24, color:"var(--crimson)", marginBottom:18 }}>
+                  <h3 style={{ fontFamily:"var(--font-display)", fontSize:22, color:"var(--crimson)", marginBottom:14 }}>
                     Universidad del Golfo de California
                   </h3>
 
-                  <div style={{ display:"flex", flexDirection:"column", gap:16, flex:1 }}>
+                  <div style={{ display:"flex", flexDirection:"column", gap:12, flex:1 }}>
                     {/* Ubicación destacada con ícono de Google Maps */}
-                    <div style={{ padding:"18px 18px 16px", background:"linear-gradient(135deg, #FAF7F2 0%, #F2EAE0 100%)", border:"1px solid rgba(184, 131, 58, 0.28)", borderRadius:6, boxShadow:"inset 0 1px 0 rgba(255,255,255,0.8)" }}>
-                      <div style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:14 }}>
-                        <div style={{ width:36, height:36, borderRadius:"50%", background:"#fff", border:"1px solid rgba(139,26,40,0.14)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, boxShadow:"0 3px 10px rgba(0,0,0,0.06)" }}>
-                          <GoogleMapsIcon size={18} />
+                    <div style={{ padding:"14px 16px", background:"linear-gradient(135deg, #FAF7F2 0%, #F2EAE0 100%)", border:"1px solid rgba(184, 131, 58, 0.28)", borderRadius:6, boxShadow:"inset 0 1px 0 rgba(255,255,255,0.8)" }}>
+                      <div style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:12 }}>
+                        <div style={{ width:34, height:34, borderRadius:"50%", background:"#fff", border:"1px solid rgba(139,26,40,0.14)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0, boxShadow:"0 3px 10px rgba(0,0,0,0.06)" }}>
+                          <GoogleMapsIcon size={17} />
                         </div>
                         <div>
-                          <div style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:"var(--crimson)", marginBottom:3 }}>
+                          <div style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:700, letterSpacing:"0.08em", textTransform:"uppercase", color:"var(--crimson)", marginBottom:2 }}>
                             Privanzas Center · Tres Ríos
                           </div>
-                          <div style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray-dark)", lineHeight:1.55 }}>
+                          <div style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray-dark)", lineHeight:1.5 }}>
                             {CULIACAN_ADDRESS}
                           </div>
                         </div>
@@ -2097,19 +2165,19 @@ function ConocenosPage() {
                         href={CULIACAN_MAPS_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ display:"inline-flex", alignItems:"center", gap:8, fontFamily:"var(--font-body)", fontSize:12.5, fontWeight:600, color:"var(--crimson-dark)", padding:"9px 16px", background:"#fff", border:"1px solid rgba(139,26,40,0.22)", borderRadius:4, textDecoration:"none", boxShadow:"0 2px 8px rgba(26,22,18,0.05)", transition:"transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease" }}
+                        style={{ display:"inline-flex", alignItems:"center", gap:8, fontFamily:"var(--font-body)", fontSize:12.5, fontWeight:600, color:"var(--crimson-dark)", padding:"8px 14px", background:"#fff", border:"1px solid rgba(139,26,40,0.22)", borderRadius:4, textDecoration:"none", boxShadow:"0 2px 8px rgba(26,22,18,0.05)", transition:"transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease" }}
                         onMouseEnter={e=>{ e.currentTarget.style.transform="translateY(-1px)"; e.currentTarget.style.boxShadow="0 6px 16px rgba(139,26,40,0.14)"; e.currentTarget.style.borderColor="var(--crimson)"; }}
                         onMouseLeave={e=>{ e.currentTarget.style.transform="translateY(0)"; e.currentTarget.style.boxShadow="0 2px 8px rgba(26,22,18,0.05)"; e.currentTarget.style.borderColor="rgba(139,26,40,0.22)"; }}
                       >
-                        <GoogleMapsIcon size={16} />
+                        <GoogleMapsIcon size={15} />
                         <span>Ver ubicación en Google Maps</span>
                       </a>
                     </div>
 
                     {/* Teléfono y WhatsApp */}
-                    <div style={{ display:"flex", gap:12, alignItems:"center", flexWrap:"wrap", padding:"12px 14px", background:"var(--off-white)", border:"1px solid #EAE6DF", borderRadius:6 }}>
-                      <span style={{ width:30, height:30, borderRadius:"50%", background:"rgba(139,26,40,0.08)", color:"var(--crimson)", display:"inline-flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                        <PhoneIcon size={14} />
+                    <div style={{ display:"flex", gap:10, alignItems:"center", flexWrap:"wrap", padding:"10px 14px", background:"var(--off-white)", border:"1px solid #EAE6DF", borderRadius:6 }}>
+                      <span style={{ width:28, height:28, borderRadius:"50%", background:"rgba(139,26,40,0.08)", color:"var(--crimson)", display:"inline-flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                        <PhoneIcon size={13} />
                       </span>
                       <a href={`tel:${WHATSAPP_DISPLAY.replace(/\s+/g,'')}`} style={{ fontFamily:"var(--font-body)", fontSize:14, color:"var(--crimson)", fontWeight:600, textDecoration:"none" }}>
                         {WHATSAPP_DISPLAY}
@@ -2122,10 +2190,10 @@ function ConocenosPage() {
                     </div>
 
                     {/* Correos */}
-                    <div style={{ display:"flex", flexDirection:"column", gap:6, padding:"12px 14px", background:"var(--off-white)", border:"1px solid #EAE6DF", borderRadius:6 }}>
-                      <div style={{ display:"flex", gap:12, alignItems:"center" }}>
-                        <span style={{ width:30, height:30, borderRadius:"50%", background:"rgba(184,131,58,0.12)", color:"var(--gold)", display:"inline-flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                          <MailIcon size={14} />
+                    <div style={{ display:"flex", flexDirection:"column", gap:4, padding:"10px 14px", background:"var(--off-white)", border:"1px solid #EAE6DF", borderRadius:6 }}>
+                      <div style={{ display:"flex", gap:10, alignItems:"center" }}>
+                        <span style={{ width:28, height:28, borderRadius:"50%", background:"rgba(184,131,58,0.12)", color:"var(--gold)", display:"inline-flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                          <MailIcon size={13} />
                         </span>
                         <div style={{ display:"flex", flexDirection:"column", gap:2 }}>
                           <a href={`mailto:${CONTACT_EMAIL_INFORMES}`} style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--text)", fontWeight:500, textDecoration:"none" }}>
@@ -2139,7 +2207,7 @@ function ConocenosPage() {
                     </div>
 
                     {/* Redes sociales */}
-                    <div style={{ display:"flex", gap:12, alignItems:"center", paddingTop:12, marginTop:"auto", borderTop:"1px solid #EAE6DF", flexWrap:"wrap" }}>
+                    <div style={{ display:"flex", gap:10, alignItems:"center", paddingTop:10, marginTop:"auto", borderTop:"1px solid #EAE6DF", flexWrap:"wrap" }}>
                       <a
                         href={FACEBOOK_URL}
                         target="_blank"
@@ -2168,11 +2236,11 @@ function ConocenosPage() {
               </div>
 
               {/* Presencia en Baja California Sur */}
-              <div style={{ background:"linear-gradient(135deg, #FFFFFF 0%, #FAF7F1 100%)", padding:"18px 22px", border:"1px solid #E6DEC9", boxShadow:"0 4px 16px rgba(26,22,18,0.04)" }}>
-                <div style={{ fontFamily:"var(--font-body)", fontSize:10, fontWeight:700, letterSpacing:"0.15em", textTransform:"uppercase", color:"var(--gold)", marginBottom:4 }}>
+              <div style={{ background:"linear-gradient(135deg, #FFFFFF 0%, #FAF7F1 100%)", padding:"16px 20px", border:"1px solid #E6DEC9", boxShadow:"0 4px 16px rgba(26,22,18,0.04)" }}>
+                <div style={{ fontFamily:"var(--font-body)", fontSize:10, fontWeight:700, letterSpacing:"0.15em", textTransform:"uppercase", color:"var(--gold)", marginBottom:3 }}>
                   Presencia Regional
                 </div>
-                <div style={{ fontFamily:"var(--font-display)", fontSize:16, color:"var(--crimson)", marginBottom:4 }}>
+                <div style={{ fontFamily:"var(--font-display)", fontSize:16, color:"var(--crimson)", marginBottom:3 }}>
                   Cabo San Lucas, Baja California Sur
                 </div>
                 <p style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--gray)", margin:0, lineHeight:1.5 }}>
@@ -2440,6 +2508,48 @@ function getCloudinaryVideoPoster(url) {
   return clean
     .replace("/video/upload/", "/video/upload/so_5,f_jpg,q_auto/")
     .replace(/\.(mp4|webm|mov|ogg)(\?.*)?$/i, ".jpg");
+}
+
+function FormattedPostBody({ text }) {
+  const lines = String(text || "").split(/\r?\n/);
+
+  return (
+    <div style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray-dark)", lineHeight:1.75 }}>
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.trimEnd();
+        const trimmed = line.trim();
+        if (!trimmed) {
+          return <div key={idx} style={{ height:10 }} />;
+        }
+
+        const bulletMatch = trimmed.match(/^(?:[-*•▪▸])\s+(.+)$/);
+        if (bulletMatch) {
+          return (
+            <div key={idx} style={{ display:"flex", alignItems:"flex-start", gap:10, paddingLeft:4, marginBottom:6 }}>
+              <span aria-hidden="true" style={{ width:6, height:6, borderRadius:"50%", background:"var(--gold)", marginTop:9, flexShrink:0 }} />
+              <span style={{ whiteSpace:"pre-wrap" }}>{bulletMatch[1]}</span>
+            </div>
+          );
+        }
+
+        const orderedMatch = trimmed.match(/^(\d+[\.)])\s+(.+)$/);
+        if (orderedMatch) {
+          return (
+            <div key={idx} style={{ display:"flex", alignItems:"flex-start", gap:8, paddingLeft:4, marginBottom:6 }}>
+              <span style={{ fontWeight:700, color:"var(--crimson)", minWidth:18, flexShrink:0 }}>{orderedMatch[1]}</span>
+              <span style={{ whiteSpace:"pre-wrap" }}>{orderedMatch[2]}</span>
+            </div>
+          );
+        }
+
+        return (
+          <p key={idx} style={{ margin:"0 0 6px", whiteSpace:"pre-wrap" }}>
+            {line}
+          </p>
+        );
+      })}
+    </div>
+  );
 }
 
 function BlogPage() {
@@ -2782,7 +2892,7 @@ function BlogPage() {
                     <span style={{ fontFamily:"var(--font-body)", fontSize:11, color:"var(--gray)" }}>{post.fecha}</span>
                   </div>
                   <h3 style={{ fontFamily:"var(--font-display)", fontSize:18, color:"var(--text)", marginBottom:10, lineHeight:1.3 }}>{post.titulo}</h3>
-                  <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.7 }}>{post.resumen}</p>
+                  <p style={{ fontFamily:"var(--font-body)", fontSize:13, color:"var(--gray)", lineHeight:1.65, whiteSpace:"pre-line", display:"-webkit-box", WebkitLineClamp:4, WebkitBoxOrient:"vertical", overflow:"hidden", margin:0 }}>{post.resumen}</p>
                   <div style={{ marginTop:16, fontFamily:"var(--font-body)", fontSize:13, fontWeight:600, color:"var(--crimson)" }}>
                     {post.videoUrl ? "Ver video y detalles →" : "Leer más →"}
                   </div>
@@ -2840,7 +2950,7 @@ function BlogPage() {
                 <span style={{ fontFamily:"var(--font-body)", fontSize:11, color:"var(--gray)" }}>{preview.fecha}</span>
               </div>
               <h2 style={{ fontFamily:"var(--font-display)", fontSize: isMobile ? 22 : 28, color:"var(--crimson)", marginBottom:16 }}>{preview.titulo}</h2>
-              <p style={{ fontFamily:"var(--font-body)", fontSize:15, color:"var(--gray)", lineHeight:1.85 }}>{preview.resumen}</p>
+              <FormattedPostBody text={preview.resumen} />
               <button onClick={()=>setPreview(null)} style={{ marginTop:28, fontFamily:"var(--font-body)", fontSize:13, color:"var(--crimson)", background:"none", border:"none", cursor:"pointer", fontWeight:600 }}>← Cerrar</button>
             </div>
           </div>
@@ -2981,7 +3091,13 @@ function BlogPage() {
                           Si pegas un video de Cloudinary sin portada propia, generamos automáticamente una miniatura.
                         </div>
                       </div>
-                      <div><label className="form-label">Resumen / Descripción *</label><textarea className="form-input" rows={4} value={newPost.resumen} onChange={e=>{ setNewPost(p=>({...p,resumen:e.target.value})); if(postError) setPostError(""); }} style={{ resize:"vertical" }} /></div>
+                      <div>
+                        <label className="form-label">Resumen / Descripción *</label>
+                        <textarea className="form-input" rows={6} value={newPost.resumen} onChange={e=>{ setNewPost(p=>({...p,resumen:e.target.value})); if(postError) setPostError(""); }} style={{ resize:"vertical" }} />
+                        <div style={{ fontFamily:"var(--font-body)", fontSize:11, color:"var(--gray)", marginTop:4 }}>
+                          Respeta saltos de línea, emojis y viñetas (puedes iniciar un renglón con - o •).
+                        </div>
+                      </div>
                     </div>
                     {postError && <span style={{ color:"#C0392B", fontSize:12, fontFamily:"var(--font-body)", display:"block", marginBottom:14 }}>{postError}</span>}
                     <button onClick={savePost} disabled={savingPost || compressingPhoto} className="btn-primary" style={{ width:"100%", marginBottom:28, opacity: (savingPost || compressingPhoto) ? 0.7 : 1 }}>
@@ -3591,7 +3707,7 @@ export default function App() {
         ? "Conoce la Maestría en Educación y Docencia en UGC Campus Culiacán con horarios flexibles y docentes en activo."
         : ofertaLevel === "doctorados"
           ? "Doctorado en Transformación Disruptiva con IA en UGC Culiacán: liderazgo tecnológico e investigación aplicada."
-          : "Licenciaturas con validez oficial SEP y horarios flexibles en UGC Campus Culiacán: Derecho, Administración, Contaduría, Mercadotecnia, Comunicación y Comercio.",
+          : "Licenciaturas con validez oficial SEP y horarios flexibles en UGC Campus Culiacán: Derecho, Administración, Contaduría, Mercadotecnia y Comercio Internacional.",
       carrera: selectedCarrera
         ? `${selectedCarrera.nivel} en ${selectedCarrera.nombre} en UGC Culiacán (${selectedCarrera.duracion}, ${selectedCarrera.modalidad}${selectedCarrera.rvoe ? `, RVOE ${selectedCarrera.rvoe}` : ""}). ¡Solicita información del programa!`
         : "Conoce nuestro programa académico con validez oficial SEP y horarios flexibles en UGC Campus Culiacán.",
