@@ -108,6 +108,30 @@
   </head>
   <body class="bg-[#F8F6F2]">
     <div id="root"></div>
+    <script>
+      (function () {
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (!regs || !regs.length) return;
+            Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+              if ("caches" in window) {
+                caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                }).finally(function () {
+                  if (!sessionStorage.getItem("ugc_sw_cleaned")) {
+                    sessionStorage.setItem("ugc_sw_cleaned", "1");
+                    window.location.reload();
+                  }
+                });
+              } else if (!sessionStorage.getItem("ugc_sw_cleaned")) {
+                sessionStorage.setItem("ugc_sw_cleaned", "1");
+                window.location.reload();
+              }
+            });
+          }).catch(function () {});
+        }
+      })();
+    </script>
     <script type="module" src="/src/index.jsx"></script>
   </body>
 </html>

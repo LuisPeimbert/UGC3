@@ -305,7 +305,7 @@ const FontLink = () => (
 
       /* Lead form: 1 columna */
       .leadform-grid { grid-template-columns: 1fr !important; gap: 0 !important; }
-      .leadform-copy { padding-bottom: 40px !important; }
+      .leadform-copy { padding-bottom: 22px !important; }
 
       /* Footer: 1 columna */
       .footer-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
@@ -373,12 +373,12 @@ async function sendLeadEmailNotification(payload) {
     Nombre: payload.nombre,
     Apellido: payload.apellido,
     "Teléfono": payload.telefono,
-    "Correo electrónico": payload.email,
+    "Correo electrónico": payload.email || "No proporcionado",
     "Programa de interés": payload.programa,
     "Origen en el sitio": origenEtiqueta,
     Mensaje: payload.mensaje || "Sin comentarios adicionales",
     _subject: `Nuevo prospecto UGC Culiacán: ${payload.nombre} ${payload.apellido} — ${payload.programa}`,
-    _replyto: payload.email,
+    ...(payload.email ? { _replyto: payload.email } : {}),
     _template: "table",
     _captcha: "false",
   };
@@ -679,6 +679,7 @@ const empresas = [
 ];
 
 const heroSlides = [
+  { img: "/hero-enero2027.webp", tag:"Inscripciones Enero 2027", title:"Inicia tu licenciatura\nen Enero 2027", sub:"Desde $1,500 al mes, termínala en 3 años, sin dejar de trabajar.", pos:"center 45%", ctaLabel:"Ver carreras", ctaPage:"oferta", ctaLevel:"licenciaturas", secondaryLabel:"Becas disponibles", secondaryPage:"becas", secondaryScrollTo:"solicitar" },
   { img: "/hero1.webp?v=5", tag:"Educación con propósito",       title:"Impulsa tu\ndesarrollo profesional",        sub:"Programas académicos diseñados para el mundo laboral actual.", pos:"center 38%", ctaScrollTo:"informes" },
   { img: "/hero2.webp?v=6", tag:"Campus Culiacán",               title:"Un campus\npensado para ti",                sub:"Instalaciones modernas y un ambiente que impulsa tu desarrollo.", pos:"center 68%", ctaLabel:"Conoce más", ctaPage:"conocenos" },
   { img: "/hero3.webp?v=5", tag:"Comunidad UGC",                 title:"Forma parte de\nnuestra comunidad",         sub:"Únete a miles de egresados que ya transformaron su vida profesional.", pos:"center 20%", ctaLabel:"Nuestros alumnos", ctaScrollTo:"perfil" },
@@ -893,7 +894,7 @@ function Navbar({ currentPage, setPage }) {
 }
 
 /* ── Lead Form ─────────────────────────────────────────────────────────────── */
-function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, origen = "sitio-web" }) {
+function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, origen = "sitio-web", hideEmail = false }) {
   const isMobile = useIsMobile();
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -934,10 +935,9 @@ function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, 
     } else if (cleanPhone.length < 10 || !/^\+?\d+$/.test(cleanPhone)) {
       errs.telefono = "Ingresa un número de 10 dígitos.";
     }
+    const emailTrimmed = hideEmail ? "" : form.email.trim();
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!form.email.trim()) {
-      errs.email = "Ingresa tu correo electrónico.";
-    } else if (!emailPattern.test(form.email.trim())) {
+    if (emailTrimmed && !emailPattern.test(emailTrimmed)) {
       errs.email = "Ingresa un correo electrónico válido.";
     }
     if (!form.programa.trim()) {
@@ -957,11 +957,12 @@ function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, 
     setSubmitting(true);
     setSubmitError("");
     const mensajeLimpio = form.mensaje.trim().slice(0, 1500);
+    const emailLimpio = hideEmail ? "" : form.email.trim().slice(0, 160);
     const payload = {
       nombre: form.nombre.trim().slice(0, 100),
       apellido: form.apellido.trim().slice(0, 100),
       telefono: form.telefono.trim().slice(0, 25),
-      email: form.email.trim().slice(0, 160),
+      ...(emailLimpio ? { email: emailLimpio } : {}),
       programa: form.programa.trim().slice(0, 150),
       origen: String(origen || "sitio-web").slice(0, 80),
       createdAt: serverTimestamp(),
@@ -1025,7 +1026,7 @@ function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, 
           {errors.apellido && <span style={{ color:"#C0392B", fontSize:11, fontFamily:"var(--font-body)", marginTop:3, display:"block" }}>{errors.apellido}</span>}
         </div>
       </div>
-      <div className="form-col2" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap: isMobile ? 10 : 14 }}>
+      <div className="form-col2" style={{ display:"grid", gridTemplateColumns: hideEmail ? "1fr" : "1fr 1fr", gap: isMobile ? 10 : 14 }}>
         <div>
           <label className="form-label">Teléfono *</label>
           <input
@@ -1038,18 +1039,20 @@ function LeadForm({ defaultPrograma = "", defaultMensaje = "", compact = false, 
           />
           {errors.telefono && <span style={{ color:"#C0392B", fontSize:11, fontFamily:"var(--font-body)", marginTop:3, display:"block" }}>{errors.telefono}</span>}
         </div>
-        <div>
-          <label className="form-label">Correo Electrónico *</label>
-          <input
-            className="form-input"
-            type="email"
-            value={form.email}
-            onChange={e=>set("email",e.target.value)}
-            placeholder="juan@correo.com"
-            style={{ borderColor: errors.email ? "#C0392B" : undefined }}
-          />
-          {errors.email && <span style={{ color:"#C0392B", fontSize:11, fontFamily:"var(--font-body)", marginTop:3, display:"block" }}>{errors.email}</span>}
-        </div>
+        {!hideEmail && (
+          <div>
+            <label className="form-label">Correo Electrónico (opcional)</label>
+            <input
+              className="form-input"
+              type="email"
+              value={form.email}
+              onChange={e=>set("email",e.target.value)}
+              placeholder="juan@correo.com"
+              style={{ borderColor: errors.email ? "#C0392B" : undefined }}
+            />
+            {errors.email && <span style={{ color:"#C0392B", fontSize:11, fontFamily:"var(--font-body)", marginTop:3, display:"block" }}>{errors.email}</span>}
+          </div>
+        )}
       </div>
       <div>
         <label className="form-label">Programa de Interés *</label>
@@ -1450,8 +1453,10 @@ function HomePage({ setPage, onSelectNivel }) {
                     informesSectionRef.current?.scrollIntoView({ behavior:"smooth", block:"start" });
                   } else if (slide.ctaScrollTo === "perfil") {
                     perfilSectionRef.current?.scrollIntoView({ behavior:"smooth", block:"start" });
+                  } else if (slide.ctaPage === "oferta" && slide.ctaLevel) {
+                    onSelectNivel(slide.ctaLevel);
                   } else {
-                    setPage(slide.ctaPage || "informes");
+                    setPage(slide.ctaPage || "informes", slide.ctaScrollTo || null);
                   }
                 }}
                 className="btn-gold"
@@ -1459,7 +1464,16 @@ function HomePage({ setPage, onSelectNivel }) {
               >
                 {heroSlides[currentSlide].ctaLabel || "Solicitar Información"}
               </button>
-              <button onClick={()=>setPage("oferta")} className="btn-outline" style={{ padding:"13px 34px" }}>Ver Programas</button>
+              <button
+                onClick={() => {
+                  const slide = heroSlides[currentSlide];
+                  setPage(slide.secondaryPage || "oferta", slide.secondaryScrollTo || null);
+                }}
+                className="btn-outline"
+                style={{ padding:"13px 34px" }}
+              >
+                {heroSlides[currentSlide].secondaryLabel || "Ver Programas"}
+              </button>
             </div>
           </div>
         </div>
@@ -1704,7 +1718,7 @@ function HomePage({ setPage, onSelectNivel }) {
       </section>
 
       {/* ── 5. SOLICITAR INFORMACIÓN ── */}
-      <section ref={informesSectionRef} className="section-pad" style={{ padding: isMobile ? "56px 16px" : "80px 24px", background:"#5C0F1A", position:"relative", overflow:"hidden", scrollMarginTop:68 }}>
+      <section ref={informesSectionRef} style={{ padding: isMobile ? "38px 16px 42px" : "80px 24px", background:"#5C0F1A", position:"relative", overflow:"hidden", scrollMarginTop:68 }}>
         {!isMobile && <>
           <div style={{ position:"absolute", top:0, left:0, width:"42%", height:"100%", background:"var(--crimson-dark)", zIndex:0 }} />
           <div style={{ position:"absolute", top:0, left:"42%", width:"8%", height:"100%", background:"linear-gradient(to right, var(--crimson-dark), transparent)", zIndex:0 }} />
@@ -1712,28 +1726,30 @@ function HomePage({ setPage, onSelectNivel }) {
 
         <div className="leadform-grid" style={{ maxWidth:1200, margin:"0 auto", position:"relative", zIndex:1, display:"grid", gridTemplateColumns:"1fr 1fr", gap:80, alignItems:"center" }}>
           <div className="leadform-copy" style={{ color:"#fff" }}>
-            <span style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:600, letterSpacing:"0.18em", textTransform:"uppercase", color:"var(--gold-light)", display:"block", marginBottom:16 }}>— Dar el primer paso</span>
-            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.75rem,3vw,2.65rem)", fontWeight:700, lineHeight:1.15, marginBottom:20 }}>Solicita información<br/><em>sin compromiso</em></h2>
-            <div style={{ width:48, height:2, background:"var(--gold)", marginBottom:24 }} />
-            <p style={{ fontFamily:"var(--font-body)", fontSize: isMobile ? 14 : 15, lineHeight:1.72, opacity:0.88, marginBottom:26 }}>
+            <span style={{ fontFamily:"var(--font-body)", fontSize:11, fontWeight:600, letterSpacing:"0.18em", textTransform:"uppercase", color:"var(--gold-light)", display:"block", marginBottom: isMobile ? 10 : 16 }}>— Dar el primer paso</span>
+            <h2 style={{ fontFamily:"var(--font-display)", fontSize:"clamp(1.75rem,3vw,2.65rem)", fontWeight:700, lineHeight:1.15, marginBottom: isMobile ? 14 : 20 }}>Solicita información<br/><em>sin compromiso</em></h2>
+            <div style={{ width:48, height:2, background:"var(--gold)", marginBottom: isMobile ? 16 : 24 }} />
+            <p style={{ fontFamily:"var(--font-body)", fontSize: isMobile ? 14 : 15, lineHeight:1.68, opacity:0.88, marginBottom: isMobile ? 0 : 26 }}>
               Un asesor académico personalizado te contactará para resolver todas tus dudas sobre costos, becas, modalidad y fechas de inicio.
             </p>
-            <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-              {["Orientación académica personalizada", "Información de costos y becas disponibles", "Sin compromisos de inscripción"].map(item => (
-                <div key={item} style={{ display:"flex", alignItems:"center", gap:12 }}>
-                  <div style={{ width:20, height:20, borderRadius:"50%", background:"rgba(184,131,58,0.2)", border:"1px solid var(--gold)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-                    <span style={{ color:"var(--gold-light)", fontSize:11 }}>✓</span>
+            {!isMobile && (
+              <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
+                {["Orientación académica personalizada", "Información de costos y becas disponibles", "Sin compromisos de inscripción"].map(item => (
+                  <div key={item} style={{ display:"flex", alignItems:"center", gap:12 }}>
+                    <div style={{ width:20, height:20, borderRadius:"50%", background:"rgba(184,131,58,0.2)", border:"1px solid var(--gold)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+                      <span style={{ color:"var(--gold-light)", fontSize:11 }}>✓</span>
+                    </div>
+                    <span style={{ fontFamily:"var(--font-body)", fontSize:14, opacity:0.86 }}>{item}</span>
                   </div>
-                  <span style={{ fontFamily:"var(--font-body)", fontSize:14, opacity:0.86 }}>{item}</span>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
           <div style={{ background:"#fff", padding: isMobile ? "24px 18px" : "38px 36px", boxShadow:"0 24px 64px rgba(0,0,0,0.12)" }}>
             <h3 style={{ fontFamily:"var(--font-display)", fontSize: isMobile ? 20 : 22, color:"var(--crimson)", marginBottom:6 }}>Empieza tu proceso hoy</h3>
             <p style={{ fontFamily:"var(--font-body)", fontSize:13.5, color:"var(--gray)", marginBottom: isMobile ? 16 : 20 }}>Completa el formulario y nos ponemos en contacto.</p>
-            <LeadForm compact={false} origen="inicio" />
+            <LeadForm compact={false} origen="inicio" hideEmail={true} />
           </div>
         </div>
       </section>
@@ -3177,7 +3193,7 @@ function BlogPage() {
                               <span style={{ fontFamily:"var(--font-body)", fontSize:11, color:"var(--gray)" }}>{formatTimestamp(pr.createdAt)}</span>
                             </div>
                             <div style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--crimson)", fontWeight:600, marginBottom:4 }}>{pr.programa}</div>
-                            <div style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--gray-dark)" }}>Tel: {pr.telefono} · {pr.email}</div>
+                            <div style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--gray-dark)" }}>Tel: {pr.telefono}{pr.email ? ` · ${pr.email}` : ""}</div>
                             {pr.mensaje && <p style={{ fontFamily:"var(--font-body)", fontSize:12, color:"var(--gray)", marginTop:6, marginBottom:0 }}>{pr.mensaje}</p>}
                           </div>
                         ))}
@@ -3209,6 +3225,13 @@ function BecasPage({ scrollTarget, onScrolled }) {
         conveniosSectionRef.current?.scrollIntoView({ behavior:"smooth", block:"start" });
         onScrolled?.();
       }, 60);
+      return () => clearTimeout(timer);
+    }
+    if (scrollTarget === "solicitar") {
+      const timer = setTimeout(() => {
+        formSectionRef.current?.scrollIntoView({ behavior:"smooth", block:"start" });
+        onScrolled?.();
+      }, 80);
       return () => clearTimeout(timer);
     }
   }, [scrollTarget, onScrolled]);

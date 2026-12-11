@@ -58,7 +58,6 @@
         "nombre",
         "apellido",
         "telefono",
-        "email",
         "programa",
         "origen",
         "createdAt"

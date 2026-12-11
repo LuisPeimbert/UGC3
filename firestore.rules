@@ -38,7 +38,6 @@ service cloud.firestore {
           'nombre',
           'apellido',
           'telefono',
-          'email',
           'programa',
           'origen',
           'createdAt'
@@ -62,10 +61,12 @@ service cloud.firestore {
         && data.telefono is string
         && data.telefono.size() >= 10
         && data.telefono.size() <= 25
-        && data.email is string
-        && data.email.size() >= 5
-        && data.email.size() <= 160
-        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && (!('email' in data) || (
+          data.email is string
+          && data.email.size() >= 5
+          && data.email.size() <= 160
+          && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        ))
         && data.programa is string
         && data.programa.size() >= 2
         && data.programa.size() <= 150
