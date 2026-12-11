@@ -2760,7 +2760,7 @@ function BlogPage() {
               <div key={post.id} className="card-hover" style={{ background:"#fff", overflow:"hidden", boxShadow:"0 2px 10px rgba(0,0,0,0.05)", cursor:"pointer" }} onClick={()=>setPreview(post)}>
                 <div style={{ height:200, overflow:"hidden", background: post.videoUrl ? "#1B060A" : "var(--warm-gray)", position:"relative" }}>
                   {cardImg ? (
-                    <img src={cardImg} alt={post.titulo} style={{ width:"100%", height:"100%", objectFit:"cover", display:"block" }} />
+                    <img src={cardImg} alt={post.titulo} style={{ width:"100%", height:"100%", objectFit:"cover", objectPosition:"center 25%", display:"block" }} />
                   ) : post.videoUrl ? (
                     <div style={{ width:"100%", height:"100%", background:"linear-gradient(135deg, #3A0812 0%, #1B060A 100%)", display:"flex", alignItems:"center", justifyContent:"center" }} />
                   ) : (
@@ -2832,7 +2832,7 @@ function BlogPage() {
                 </video>
               </div>
             ) : (
-              preview.img && <img src={preview.img} alt="" style={{ width:"100%", height:220, objectFit:"cover", display:"block" }} />
+              preview.img && <img src={preview.img} alt={preview.titulo || ""} style={{ width:"100%", height:"auto", display:"block" }} />
             )}
             <div style={{ padding: isMobile ? "28px 20px" : "40px 44px" }}>
               <div style={{ display:"flex", justifyContent:"space-between", marginBottom:14 }}>
